@@ -193,7 +193,7 @@
     foot.innerHTML = `
       <div class="wrap footer-inner">
         <div><a class="brand" href="index.html"><span class="logo" style="width:34px;height:34px">${SVG.gh}</span><span class="brand-name">Genius<b>Hub</b></span></a>
-          <p>Unofficial design preview of <a href="https://appgeniushub.co.uk"><u>Caleb’s GeniusHub</u></a>. Independent of the linked platforms.</p><a href="https://github.com/calebvernon/genius-hub">Original project &amp; desktop client ↗</a></div>
+          <p>Your launchpad for lessons, creative tools and Python practice.</p><a href="https://github.com/CalebVernon/genius-hub/releases/download/Client/GeniusHubClient-1-0-0.exe" download>Download desktop client ↗</a></div>
         <div class="footer-links">
           <div><h5>Explore</h5><a href="apps.html">All apps</a><a href="vault.html">Quick-save vault</a><a href="index.html">Home</a></div>
           <div><h5>Platforms</h5><a href="classfolio.html">ClassFolio</a><a href="imedia.html">iMedia Genius</a><a href="primmcode.html">PRIMMcode</a></div>
