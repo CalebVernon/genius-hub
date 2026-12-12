@@ -31,6 +31,7 @@
     bulb:   '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.4.6.9.6 1.4V16h6v-.8c0-.5.2-1 .6-1.4A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/><path d="M12 7v3.5l2 1.2" stroke-width="1.6"/></svg>',
     page:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
     act:    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    gh:     '<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><defs><linearGradient id="ghmark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="55%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#ghmark)"/><circle cx="16" cy="16" r="4" fill="#ffffff"/><circle cx="11" cy="11" r="2.4" fill="#ffffff" opacity="0.85"/><circle cx="21" cy="11" r="2.4" fill="#ffffff" opacity="0.85"/><circle cx="11" cy="21" r="2.4" fill="#ffffff" opacity="0.85"/><circle cx="21" cy="21" r="2.4" fill="#ffffff" opacity="0.85"/><path d="M13.2 13.2 14.6 14.6 M19.4 13.2 18.0 14.6 M13.2 18.8 14.6 17.4 M19.4 18.8 18.0 17.4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></svg>',
     grid:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
     list:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
   };
@@ -168,7 +169,7 @@
     nav.innerHTML = `
       <div class="wrap nav-inner">
         <a class="brand" href="index.html" aria-label="GeniusHub home">
-          <span class="logo" style="width:40px;height:40px"><span style="width:22px;height:22px;display:block">${SVG.bulb}</span></span>
+          <span class="logo" style="width:40px;height:40px">${SVG.gh}</span>
           <span class="brand-name">GeniusHub<small>Creative &amp; Computing</small></span>
         </a>
         <nav class="nav-links" id="navLinks" aria-label="Main">
@@ -186,7 +187,7 @@
     foot.className = 'footer';
     foot.innerHTML = `
       <div class="wrap footer-inner">
-        <div><a class="brand" href="index.html"><span class="logo" style="width:34px;height:34px"><span style="width:19px;height:19px;display:block">${SVG.bulb}</span></span><span class="brand-name">GeniusHub</span></a>
+        <div><a class="brand" href="index.html"><span class="logo" style="width:34px;height:34px">${SVG.gh}</span><span class="brand-name">GeniusHub</span></a>
           <p>One launchpad for ClassFolio, iMedia Genius and PRIMMcode — lessons, revision, creative tools and Python practice.</p></div>
         <div class="footer-links">
           <div><h5>Explore</h5><a href="apps.html">All apps</a><a href="vault.html">Quick-save vault</a><a href="index.html">Home</a></div>

@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const apps = allApps();
 
   $('#heroArrow').innerHTML = SVG.right;
-  $('#coreLogo').innerHTML = SVG.bulb;
+  $('#coreLogo').innerHTML = SVG.gh;
   $('#heroSearch').addEventListener('click', () => $('#openPalette').click());
 
   /* floating icons around the hero */
