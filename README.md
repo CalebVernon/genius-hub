@@ -36,7 +36,7 @@ GeniusHub provides a single entry point for switching between coding environment
 No build tools, package managers, or local servers are required. Clone the repository and open `index.html` in a browser:
 
 ```bash
-git clone https://github.com/calebvernon/genius-hub.git
+git clone https://github.com/calebvernon/geniushub.git
 cd geniushub
 ```
 
