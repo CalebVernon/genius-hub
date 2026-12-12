@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All apps — GeniusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="icons/imediagenius-icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="page-title">
+      <div class="eyebrow">Directory</div>
+      <h1>Every app, <span class="grad-text">one search away.</span></h1>
+      <p>Search, filter, star your favourites and add your own apps. Everything you add is saved in this browser.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search"><span id="sIcon"></span><input class="input" id="q" type="search" placeholder="Search apps…" aria-label="Search apps" autocomplete="off"></div>
+      <select class="select" id="sort" aria-label="Sort">
+        <option value="featured">Featured first</option>
+        <option value="az">A → Z</option>
+        <option value="platform">By platform</option>
+        <option value="fav">Favourites first</option>
+      </select>
+      <div class="seg" role="group" aria-label="View">
+        <button id="vGrid" class="on" aria-label="Grid view"></button>
+        <button id="vList" aria-label="List view"></button>
+      </div>
+      <button class="btn btn-primary btn-sm" id="addBtn" style="margin-left:auto">+ Add app</button>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    <div class="result-count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <p style="text-align:center;margin:2rem 0 0;padding:1.5rem 1rem;font-size:.9rem;opacity:.75">This website was created by a student, NOT the original creators of the apps.</p>
+
+  <!-- Add app -->
+  <div class="overlay center" id="addOv">
+    <form class="modal" id="addForm" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <h3 id="addTitle">Add an app</h3>
+      <p class="hint">Its icon is found automatically from the website.</p>
+      <div class="field"><label for="fName">Name</label><input class="input" id="fName" required maxlength="40" placeholder="e.g. Notion"></div>
+      <div class="field"><label for="fUrl">Website</label><input class="input" id="fUrl" required placeholder="notion.so"></div>
+      <div class="field"><label for="fDesc">Short description</label><input class="input" id="fDesc" maxlength="120" placeholder="What is it good for?"></div>
+      <div class="modal-btns">
+        <button type="button" class="btn btn-ghost btn-sm" id="addCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Add to hub</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/apps.js"></script>
+</body>
+</html>

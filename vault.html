@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick-save vault — GeniusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="icons/imediagenius-icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="wrap" style="--c1:#10b981;--c2:#06b6d4">
+    <div class="page-title">
+      <div class="eyebrow">PRIMMcode Quick Save Vault</div>
+      <h1>Stash it. <span class="grad-text">Find it later.</span></h1>
+      <p>Keep Python snippets, links and ideas close. Everything is saved in this browser only — export a backup any time.</p>
+    </div>
+
+    <section style="margin-top:2rem">
+      <div class="vault-grid">
+        <form class="card vault-form" id="form">
+          <h3>New snippet</h3>
+          <div class="field"><label for="title">Title</label><input class="input" id="title" maxlength="60" placeholder="e.g. Loop times tables"></div>
+          <div class="field"><label for="type">Type</label>
+            <select class="select" id="type" style="width:100%">
+              <option>Python</option><option>JavaScript</option><option>HTML</option><option>CSS</option><option>Link</option><option>Note</option>
+            </select></div>
+          <div class="field"><label for="body">Content</label><textarea class="textarea" id="body" required placeholder="Paste a snippet, link or idea…" spellcheck="false"></textarea></div>
+          <button class="btn btn-primary" type="submit">Save to vault</button>
+        </form>
+
+        <div>
+          <div class="vault-bar">
+            <div class="search" style="flex:1 1 200px;max-width:none"><span id="sIcon"></span><input class="input" id="q" type="search" placeholder="Search the vault…" aria-label="Search the vault"></div>
+            <select class="select" id="filter" aria-label="Filter by type"><option value="">All types</option><option>Python</option><option>JavaScript</option><option>HTML</option><option>CSS</option><option>Link</option><option>Note</option></select>
+            <button class="btn btn-ghost btn-sm" id="export">Export</button>
+            <button class="btn btn-ghost btn-sm" id="importBtn">Import</button>
+            <input type="file" id="importFile" accept="application/json" hidden>
+          </div>
+          <div class="result-count" id="count"></div>
+          <div class="snips" id="snips"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p style="text-align:center;margin:2rem 0 0;padding:1.5rem 1rem;font-size:.9rem;opacity:.75">This website was created by a student, NOT the original creators of the apps.</p>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/vault.js"></script>
+</body>
+</html>
