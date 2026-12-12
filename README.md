@@ -37,6 +37,8 @@ Desktop Wrapper
 Pre-built Windows binaries are available under Releases. To build from source using Python:
 bash
 pip install pywebview pyinstaller
+pip install pywebview pillow pywin32
+
 pyinstaller --noconfirm --onefile --windowed --name "GeniusHub" geniushub_desktop.py
 Use code with caution.
 
