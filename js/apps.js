@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#vGrid').innerHTML = SVG.grid;
   $('#vList').innerHTML = SVG.list;
 
-  const state = { q: '', chip: 'all', sort: 'featured', view: store.get('gh_view', 'grid') };
+  const state = { q: '', chip: 'all', sort: 'featured', view: store.get('gh_preview_view', 'grid') };
 
   const CHIPS = [['all', 'All'], ['classfolio', 'ClassFolio'], ['imedia', 'iMedia Genius'], ['primmcode', 'PRIMMcode'], ['fav', '★ Favourites'], ['custom', 'My apps']];
   const inChip = (a, c) => c === 'all' || (c === 'fav' ? isFav(a.id) : a.platform === c);
@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
   $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
   $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (b) { state.chip = b.dataset.chip; render(); } });
-  $('#vGrid').addEventListener('click', () => { state.view = 'grid'; store.set('gh_view', 'grid'); render(); });
-  $('#vList').addEventListener('click', () => { state.view = 'list'; store.set('gh_view', 'list'); render(); });
+  $('#vGrid').addEventListener('click', () => { state.view = 'grid'; store.set('gh_preview_view', 'grid'); render(); });
+  $('#vList').addEventListener('click', () => { state.view = 'list'; store.set('gh_preview_view', 'list'); render(); });
   bindCards($('#grid'), { onChange: kind => { if (kind === 'del' || state.chip === 'fav') render(); else renderChips(allApps()); } });
 
   /* add-app modal */
@@ -60,9 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const url = normUrl($('#fUrl').value.trim());
     if (!domainOf(url)) { toast('That website address looks off'); return; }
-    const custom = store.get('gh_custom', []);
+    const custom = store.get('gh_preview_custom', []);
     custom.push({ name: $('#fName').value.trim(), url, desc: $('#fDesc').value.trim() });
-    store.set('gh_custom', custom);
+    store.set('gh_preview_custom', custom);
     close(); state.chip = 'custom'; render(); toast('App added');
   });
 
