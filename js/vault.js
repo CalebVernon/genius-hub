@@ -3,12 +3,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const { $, esc, SVG, store, toast } = window.GHCore;
   $('#sIcon').innerHTML = SVG.search;
 
-  let items = store.get('gh_preview_vault2', []);
+  let items = store.get('gh_vault2', []);
   // carry over snippets saved by the older single-file version
-  const old = store.get('gh_preview_vault', []);
-  if (old.length && !items.length) { items = old.map(t => ({ id: Date.now() + Math.random(), title: 'Saved snippet', type: 'Note', body: String(t), pinned: false, at: Date.now() })); store.set('gh_preview_vault2', items); }
+  const old = store.get('gh_vault', []);
+  if (old.length && !items.length) { items = old.map(t => ({ id: Date.now() + Math.random(), title: 'Saved snippet', type: 'Note', body: String(t), pinned: false, at: Date.now() })); store.set('gh_vault2', items); }
 
-  const save = () => store.set('gh_preview_vault2', items);
+  const save = () => store.set('gh_vault2', items);
   const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : new Date(t).toLocaleDateString(); };
 
   function render() {

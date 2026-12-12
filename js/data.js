@@ -49,7 +49,7 @@
       id: 'primmcode', name: 'PRIMMcode', page: 'primmcode.html', url: PR + '/',
       icon: PR + '/icon.svg', c1: '#10b981', c2: '#06b6d4',
       tagline: 'Learn Python through play, progress and purpose.',
-      short: 'A gamified Python adventure for KS3 and KS4 — Predict, Run, Investigate, Modify, Make.',
+      short: 'A gameified Python adventure for KS3 and KS4 — Predict, Run, Investigate, Modify, Make.',
       about: 'PRIMMcode turns Python into a classroom adventure built around the PRIMM approach. Pupils earn XP and badges across 12 courses, practise with GCSE and extension challenges, and experiment freely in the Python Playground.',
       highlights: [
         '12 Python courses from first print() to multi-file projects',
@@ -72,7 +72,7 @@
     { name: 'iMedia Genius', url: IM + '/', platform: 'imedia', kind: 'Platform', featured: true, icon: platforms.imedia.icon,
       desc: 'Free OCR Creative iMedia revision, games, mini exams and browser-based creative tools.' },
     { name: 'PRIMMcode',     url: PR + '/', platform: 'primmcode', kind: 'Platform', featured: true, icon: platforms.primmcode.icon,
-      desc: 'A gamified Python adventure for KS3 and KS4 — Predict, Run, Investigate, Modify, Make.' },
+      desc: 'A gameified Python adventure for KS3 and KS4 — Predict, Run, Investigate, Modify, Make.' },
     { name: 'iMedia Genius for Android', url: platforms.imedia.android, platform: 'imedia', kind: 'App', icon: platforms.imedia.icon,
       desc: 'The free iMedia Genius app on Google Play. iPhone and iPad version coming soon.' },
 

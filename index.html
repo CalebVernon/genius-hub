@@ -1,33 +1,88 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta name="robots" content="noindex">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GeniusHub — Creative &amp; Computing Suite</title>
   <meta name="description" content="One launchpad for ClassFolio, iMedia Genius and PRIMMcode — lessons, revision games, creative tools and Python practice. " />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="icons/geniushub-logo.svg" />
   <link rel="icon" href="icons/geniushub-icon-192.png" sizes="192x192" />
   <link rel="apple-touch-icon" href="icons/geniushub-icon-192.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <main class="wrap hub">
-    <div class="banner">
-      <div class="intro">
-        <span>UNOFFICIAL STUDENT PROJECT</span>
-        <h1>Your launchpad</h1>
-        <p>Find a lesson, practise Python or start a creative project.</p>
-        <button id="heroSearch">Search apps and tools <kbd>Ctrl K</kbd></button>
+  <main>
+    <!-- Hero -->
+    <div class="wrap hero">
+      <div>
+        <span class="pill"><span class="dot"></span>Creative &amp; Computing Suite</span>
+        <h1>Make, build and teach — <span class="grad-text">all in one place.</span></h1>
+        <p class="lead">Every ClassFolio, iMedia Genius and PRIMMcode app on one beautiful launchpad. Lessons, revision games, creative tools and Python practice — a click away. (This website was created by a student NOT the original creators of the apps.)</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="apps.html">Browse all apps <span id="heroArrow"></span></a>
+          <button class="btn btn-ghost" id="heroSearch">Quick search <span class="kbd">Ctrl K</span></button>
+        </div>
       </div>
-      <div class="art" aria-hidden="true"><img alt="" src="icons/filmcraft.png"><img alt="" src="icons/vectorcraft.png"><img alt="" src="icons/wavecraft.png"><img alt="" src="icons/pr.svg"><img alt="" src="icons/im.png"><img alt="" src="icons/cf.png"><img alt="" src="icons/kapowcraft.png"><img alt="" src="icons/photocraft.png"><img alt="" src="icons/anicraft.png"></div>
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit-core"><span id="coreLogo" style="width:52%;height:52%;display:block"></span></div>
+        <div id="floaters" style="display:contents"></div>
+      </div>
     </div>
-    <section><div class="section-head"><h2>Platforms</h2><a href="apps.html">All apps →</a></div>
-    <div class="platforms" id="platforms"></div></section>
-    <section id="personal" hidden><div class="section-head"><h2 id="personalTitle"></h2></div><div class="grid" id="personalGrid"></div></section>
-    <section><div class="section-head"><h2>Creative tools</h2><a href="imedia.html">Explore iMedia Genius →</a></div>
-    <div id="studio"></div></section>
+
+    <!-- Stats -->
+    <section class="wrap reveal" style="margin-top:3.5rem">
+      <div class="stats">
+        <div class="stat"><b data-count="3">0</b><span>Platforms, one hub</span></div>
+        <div class="stat"><b data-count="12">0</b><span>Creative tools in the browser</span></div>
+        <div class="stat"><b data-count="12">0</b><span>Python courses to play through</span></div>
+        <div class="stat"><b data-count="38">0</b><span>Revision games for Creative iMedia</span></div>
+      </div>
+    </section>
+
+    <!-- Platforms -->
+    <section class="wrap">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">01 · Platforms</div><h2>Pick your starting point</h2></div>
+        <p>Three connected platforms made for teachers and pupils. Open a page to see what's inside.</p>
+      </div>
+      <div class="platforms" id="platforms"></div>
+    </section>
+
+    <!-- Favourites / recent -->
+    <section class="wrap" id="personal" hidden>
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Yours</div><h2 id="personalTitle">Jump back in</h2></div>
+        <p>Your starred and recently opened apps — saved in this browser.</p>
+      </div>
+      <div class="grid" id="personalGrid"></div>
+    </section>
+
+    <!-- Tool marquee -->
+    <section class="reveal" id="toolsSection">
+      <div class="wrap section-head">
+        <div><div class="eyebrow">02 · The studio</div><h2>12 creative tools, zero installs</h2></div>
+        <a class="btn btn-ghost btn-sm" href="imedia.html">See iMedia Genius</a>
+      </div>
+      <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="wrap reveal">
+      <div class="cta" style="--c1:#6366f1;--c2:#ec4899">
+        <div>
+          <h2>Got a favourite link? Stash it in the vault.</h2>
+          <p>The PRIMMcode quick-save vault keeps snippets, links and ideas close — right in your browser, no account needed.</p>
+        </div>
+        <a class="btn btn-primary" href="vault.html">Open the vault</a>
+      </div>
+    </section>
   </main>
+
+  <p style="text-align:center;margin:2rem 0 0;padding:1.5rem 1rem;font-size:.9rem;opacity:.75">This website was created by a student, NOT the original creators of the apps.</p>
+
   <script src="js/data.js"></script>
   <script src="js/core.js"></script>
   <script src="js/home.js"></script>
