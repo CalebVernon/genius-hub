@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const apps = allApps();
 
   $('#heroArrow').innerHTML = SVG.right;
+  $('#heroDownload').innerHTML = SVG.down;
   $('#coreLogo').innerHTML = SVG.gh;
   $('#heroSearch').addEventListener('click', () => $('#openPalette').click());
 
