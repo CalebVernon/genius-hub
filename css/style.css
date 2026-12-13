@@ -450,7 +450,8 @@ section { margin-block: 4.5rem; }
 #heroSearch{display:flex;align-items:center;gap:12px;padding:0 8px;border-radius:12px;color:#485575;background:white;height:52px;width:min(100%,445px);margin-top:16px;font:600 15px var(--font)}
 kbd{margin-left:auto;background:#eef1f7;padding:4px 7px;border-radius:5px;font-size:12px}
 .intro-actions{display:flex;align-items:center;gap:12px;margin-top:24px;width:min(100%,445px)}
-.intro-actions #heroSearch{margin-top:0;flex:1;min-width:220px}
+.intro-actions #heroSearch{margin-top:0;flex:1;min-width:220px;white-space:nowrap}
+#heroSearch kbd{white-space:normal}
 .download-client{height:52px;padding:0 16px;border-radius:12px;background:#294ad6;color:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 14px var(--font);white-space:nowrap;box-shadow:0 8px 20px #07123333}
 .download-client:hover{background:#3659df}
 .art{position:absolute;top:50%;right:7%;transform:translateY(-50%) rotate(-14deg);display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
