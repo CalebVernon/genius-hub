@@ -5,7 +5,7 @@ a = Analysis(
     ['geniushub_desktop.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('icons/geniushub-icon-512.png', 'icons')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -35,4 +35,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=['icons/geniushub-icon-512.png'],
 )

@@ -1,7 +1,9 @@
 import ctypes
 import io
 import os
+import sys
 import threading
+import time
 import urllib.parse
 import urllib.request
 import webview
@@ -10,20 +12,54 @@ from PIL import Image
 try:
     import win32con
     import win32gui
+    import win32process
     HAS_WIN32 = True
 except ImportError:
     HAS_WIN32 = False
 
-START_URL = "https://www.appgeniushub.co.uk/"
-ICON_CACHE = os.path.join(os.path.expanduser("~"), ".geniushub_data", "icons")
+START_URL = "https://appgeniushub.co.uk"
+STORAGE_DIR = os.path.join(os.path.expanduser("~"), ".geniushub_data_v2")
+ICON_CACHE = os.path.join(STORAGE_DIR, "icons")
 os.makedirs(ICON_CACHE, exist_ok=True)
 
 
-def set_windows_icon(window_title, ico_path):
+def resource_path(relative_path):
+    base_path = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base_path, relative_path)
+
+
+def get_home_ico():
+    home_ico = os.path.join(ICON_CACHE, "geniushub_home_v2.ico")
+    if not os.path.exists(home_ico):
+        png_path = resource_path(os.path.join("icons", "geniushub-icon-512.png"))
+        if os.path.exists(png_path):
+            img = Image.open(png_path).convert("RGBA")
+            img.save(home_ico, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    return home_ico
+
+
+def get_own_hwnd():
+    """Finds our exact pywebview window handle by Process ID (never fails on title changes)."""
+    if not HAS_WIN32:
+        return None
+    my_pid = os.getpid()
+    found = []
+
+    def enum_cb(hwnd, _):
+        if win32gui.IsWindowVisible(hwnd):
+            _, pid = win32process.GetWindowThreadProcessId(hwnd)
+            if pid == my_pid:
+                found.append(hwnd)
+
+    win32gui.EnumWindows(enum_cb, None)
+    return found[0] if found else None
+
+
+def set_windows_icon(ico_path):
     if not HAS_WIN32 or not os.path.exists(ico_path):
         return
     try:
-        hwnd = win32gui.FindWindow(None, window_title)
+        hwnd = get_own_hwnd()
         if not hwnd:
             return
         hicon_big = win32gui.LoadImage(
@@ -38,7 +74,7 @@ def set_windows_icon(window_title, ico_path):
         pass
 
 
-def fetch_and_apply_favicon(window, page_url, icon_href):
+def fetch_and_apply_favicon(page_url, icon_href):
     try:
         parsed = urllib.parse.urlparse(page_url)
         domain = parsed.netloc or "default"
@@ -46,9 +82,12 @@ def fetch_and_apply_favicon(window, page_url, icon_href):
         ico_path = os.path.join(ICON_CACHE, f"{safe_name}.ico")
 
         candidates = []
-        if icon_href:
+        if icon_href and not icon_href.lower().endswith(".svg"):
             candidates.append(urllib.parse.urljoin(page_url, icon_href))
-        candidates.append(f"https://google.com{domain}&sz=64")
+        candidates.extend([
+            urllib.parse.urljoin(page_url, "/favicon.ico"),
+            f"https://google.com{domain}&sz=128",
+        ])
 
         for url in candidates:
             try:
@@ -57,7 +96,7 @@ def fetch_and_apply_favicon(window, page_url, icon_href):
                     raw_data = resp.read()
                 img = Image.open(io.BytesIO(raw_data)).convert("RGBA")
                 img.save(ico_path, format="ICO", sizes=[(16, 16), (32, 32)])
-                set_windows_icon(window.title, ico_path)
+                set_windows_icon(ico_path)
                 break
             except Exception:
                 continue
@@ -67,16 +106,18 @@ def fetch_and_apply_favicon(window, page_url, icon_href):
 
 def on_page_loaded(window):
     current_url = window.get_current_url() or START_URL
+    is_home = "appgeniushub.co.uk" in current_url
+
+    if is_home:
+        set_windows_icon(get_home_ico())
 
     meta = window.evaluate_js(f"""
         (function() {{
-            // Override window.open so popups navigate inside the main window instead of getting blocked
             window.open = function(url) {{
                 if (url) window.location.href = url;
                 return window;
             }};
 
-            // Strip target="_blank" from existing & dynamically rendered cards
             document.querySelectorAll('a[target="_blank"]').forEach(a => a.removeAttribute('target'));
             document.addEventListener('click', function(e) {{
                 const a = e.target.closest('a');
@@ -85,8 +126,7 @@ def on_page_loaded(window):
                 }}
             }}, true);
 
-            const isHome = window.location.href.startsWith("{START_URL}") ||
-                           window.location.hostname.includes("appgeniushub.co.uk");
+            const isHome = window.location.hostname.includes("appgeniushub.co.uk");
 
             if (!isHome && !document.getElementById('geniushub-float-btn')) {{
                 const btn = document.createElement('button');
@@ -108,7 +148,7 @@ def on_page_loaded(window):
                     cursor: 'pointer',
                     boxShadow: '0 8px 20px rgba(0,0,0,0.35)'
                 }});
-                btn.onclick = () => {{ window.location.href = "{START_URL}"; }};
+                btn.onclick = () => {{ window.location.href = "{START_URL}/?v=" + Date.now(); }};
                 document.body.appendChild(btn);
             }}
 
@@ -128,11 +168,15 @@ def on_page_loaded(window):
             new_title = site_title or "GeniusHub"
 
         window.set_title(new_title)
-        threading.Thread(
-            target=fetch_and_apply_favicon,
-            args=(window, current_url, meta.get("icon", "")),
-            daemon=True,
-        ).start()
+
+        if is_home:
+            set_windows_icon(get_home_ico())
+        else:
+            threading.Thread(
+                target=fetch_and_apply_favicon,
+                args=(current_url, meta.get("icon", "")),
+                daemon=True,
+            ).start()
 
 
 if __name__ == "__main__":
@@ -141,12 +185,9 @@ if __name__ == "__main__":
     except Exception:
         pass
 
-    storage_dir = os.path.join(os.path.expanduser("~"), ".geniushub_data")
-    os.makedirs(storage_dir, exist_ok=True)
-
     window = webview.create_window(
         title="GeniusHub",
-        url=START_URL,
+        url=f"{START_URL}/?v={int(time.time())}",
         width=1240,
         height=820,
         min_size=(860, 600),
@@ -154,4 +195,4 @@ if __name__ == "__main__":
     )
 
     window.events.loaded += lambda: on_page_loaded(window)
-    webview.start(private_mode=False, storage_path=storage_dir)
+    webview.start(private_mode=False, storage_path=STORAGE_DIR)
